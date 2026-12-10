@@ -1,11 +1,3 @@
--- =====================================================================
--- CampusLoop database  (CSE311L)   MySQL / MariaDB (XAMPP)
--- Import in phpMyAdmin: Import tab -> choose this file -> Go.
--- Safe to re-import: it drops and rebuilds everything.
--- Tables follow the ERD: CATEGORY, USER, LISTING, CONVERSATION, MESSAGE
--- All demo accounts use the password: demo123
--- =====================================================================
-
 DROP DATABASE IF EXISTS campusloop;
 CREATE DATABASE campusloop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE campusloop;
@@ -17,7 +9,7 @@ CREATE TABLE category (
   category_name VARCHAR(50) NOT NULL UNIQUE
 );
 
-CREATE TABLE `user` (
+CREATE TABLE user (
   user_id       INT AUTO_INCREMENT PRIMARY KEY,
   student_id    VARCHAR(20)  NOT NULL UNIQUE,
   full_name     VARCHAR(100) NOT NULL,
@@ -77,7 +69,7 @@ INSERT INTO category (category_id, category_name) VALUES
   (5, 'Electronics & kits'),
   (6, 'Other');
 
-INSERT INTO `user` (user_id, student_id, full_name, phone, password_hash) VALUES
+INSERT INTO user (user_id, student_id, full_name, phone, password_hash) VALUES
   (1, '2411000101', 'Nusrat Jahan', '01711000101', '$2y$10$iJgsFLFkB//gxwpYboMa2.YZs9AiSTVIQV2teMCB4r6hts5ddECP6'),
   (2, '2411000202', 'Rafi Ahmed', '01811000202', '$2y$10$iJgsFLFkB//gxwpYboMa2.YZs9AiSTVIQV2teMCB4r6hts5ddECP6'),
   (3, '2421000303', 'Tasnim Akter', '01911000303', '$2y$10$iJgsFLFkB//gxwpYboMa2.YZs9AiSTVIQV2teMCB4r6hts5ddECP6'),
